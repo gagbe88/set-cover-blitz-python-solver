@@ -1,17 +1,17 @@
 # set-cover-blitz-python-solver
 
 An entry for the make.fun contest [Set Cover Blitz: Minimum Subsets in Least CPU](https://make.fun/bounty/u-bryanphan-set-cover-blitz-minimum-subsets-in-least-bce0e499)
-(`u-bryanphan-set-cover-blitz-minimum-subsets-in-least-bce0e499`), written from scratch for this repo. Rather than minimising inside one
-search, it asks a yes/no question over and over: can these elements still be covered
-with at most b subsets? The count starts at a greedy cover and falls by one every time
-the answer is yes, so the last count that survives is the optimum, and the table of
-"mask failed at budget b" is shared by every question asked of one component, which
-makes the later, tighter questions cheap. A question is a depth-first search on the
-uncovered bitmask with three cuts: an uncovered count that fits in the budget is a yes
-at once, a packing of elements that no subset holds two of must fit in the budget, and
-the k biggest gains must reach the uncovered count for k subsets to answer yes. Before
-all that, presolve removes contained subsets and implied elements, counts forced
-subsets and splits the instance into independent components.
+(`u-bryanphan-set-cover-blitz-minimum-subsets-in-least-bce0e499`), written from scratch for this repo. It shrinks the instance before searching: duplicate and contained subsets go,
+elements that no subset separates are split into independent groups solved apart, and a
+subset that is the only holder of some element is taken outright. Each group is then
+decided by asking "can these elements still be covered with at most k subsets?" at a
+target that falls from a greedy cover, so the generous targets above the optimum are
+answered in one descent and the first target that cannot be met leaves the previous
+count as the optimum. A question is a depth-first search on the uncovered bitmask,
+branching on the element with the fewest holders, cut by a prefix sum of the biggest
+remaining subsets and by a count of elements that no single subset holds together, and
+sharing one table of "this mask already failed at budget b" and "this mask already
+fitted in budget b" across every question asked of the group.
 
 [![make.fun contest](https://make.fun/badge/u-bryanphan-set-cover-blitz-minimum-subsets-in-least-bce0e499.svg)](https://make.fun/bounty/u-bryanphan-set-cover-blitz-minimum-subsets-in-least-bce0e499)
 [![contest rank](https://make.fun/badge/u-bryanphan-set-cover-blitz-minimum-subsets-in-least-bce0e499/gagbe88/set-cover-blitz-python-solver/rank.svg)](https://make.fun/bounty/u-bryanphan-set-cover-blitz-minimum-subsets-in-least-bce0e499)
